@@ -723,7 +723,21 @@ function renderTabs() {
   el.innerHTML = YEARS.map(y =>
     `<button class="tab-btn ${y===activeYear?'active':''}" onclick="switchTab(${y})">${seasonLabel(y)}</button>`
   ).join('');
+  centerActiveTab();
+  // di nuovo dopo il caricamento dei font, che cambia la larghezza dei tab
+  requestAnimationFrame(centerActiveTab);
 }
+
+// Fa scorrere la barra dei tab in modo che quello selezionato sia visibile (al centro)
+function centerActiveTab() {
+  const el = document.getElementById('tabs');
+  const btn = el && el.querySelector('.tab-btn.active');
+  if (!btn) return;
+  const eb = el.getBoundingClientRect();
+  const bb = btn.getBoundingClientRect();
+  el.scrollLeft += (bb.left - eb.left) - (el.clientWidth - bb.width) / 2;
+}
+window.addEventListener('load', centerActiveTab);
 
 function switchTab(y) {
   activeYear = y;
