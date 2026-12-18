@@ -711,7 +711,12 @@ function calcYear(y) {
 }
 
 // ── Render ──────────────────────────────────────────────────────────────────
+// Ricorda la scheda (inverno) aperta: alla riapertura torna la stessa
 let activeYear = YEARS[0];
+try {
+  const savedTab = parseInt(localStorage.getItem('consumi_pellet_tab'));
+  if (YEARS.includes(savedTab)) activeYear = savedTab;
+} catch (e) {}
 
 function renderTabs() {
   const el = document.getElementById('tabs');
@@ -722,6 +727,7 @@ function renderTabs() {
 
 function switchTab(y) {
   activeYear = y;
+  try { localStorage.setItem('consumi_pellet_tab', String(y)); } catch (e) {}
   renderTabs();
   renderMain();
 }
